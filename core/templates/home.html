@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Welcome, {{ user.first_name }}!</h2>
+  <h3>Post a Tweet</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ tweet_form.as_p }}
+    <button type="submit">Tweet</button>
+  </form>
+  <h3>Tweets</h3>
+  <ul>
+    {% for tweet in tweets %}
+      <li><strong>{{ tweet.user.username }}</strong>: {{ tweet.content }} <em>({{ tweet.created_at }})</em></li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'logout' %}">Log out</a>
+{% endblock %}
