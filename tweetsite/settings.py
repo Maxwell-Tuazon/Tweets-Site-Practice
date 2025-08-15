@@ -42,7 +42,7 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = 'core.CustomUser'
 
-LOGIN_REDIRECT_URL = '/'
+LOGIN_URL = '/login/'
 LOGOUT_REDIRECT_URL = '/login/'
 
 MIDDLEWARE = [
